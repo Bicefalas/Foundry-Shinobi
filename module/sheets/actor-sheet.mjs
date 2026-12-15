@@ -319,7 +319,13 @@ export class ShinobiActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) 
 
     const apply = dataset.apply;
 
-    const template = target.getAttribute('for') === 'system.combat.attack'
+    const forAttr = target.getAttribute('for');
+
+    const isOffensiveRoll =
+      forAttr === 'system.combat.attack' ||
+      forAttr === 'system.combat.magic';
+
+    const template = isOffensiveRoll
       ? 'systems/shinobi/templates/roll/roll-attack.hbs'
       : 'systems/shinobi/templates/roll/roll.hbs';
 
